@@ -31,7 +31,7 @@ Department(Department_Id)
 
 CREATE TABLE Course_Prerequisite (
      Course_Code VARCHAR2(8) REFERENCES Course(Course_Code),
-     Prerequisite     VARCHAR2(6) REFERENCES Course(Course_Code),
+     Prerequisite     VARCHAR2(8) REFERENCES Course(Course_Code),
      PRIMARY KEY (Course_Code, Prerequisite),
      CHECK (Course_Code <> Prerequisite)
 );
@@ -44,8 +44,8 @@ CREATE TABLE Instructor (
 );
 
 CREATE TABLE Section (
-     Course_Code VARCHAR2(6) REFERENCES Course(Course_Code),
-     Section_Id    VARCHAR2(5),
+     Course_Code VARCHAR2(8) REFERENCES Course(Course_Code),
+     Section_Id    VARCHAR2(6),
      Term          VARCHAR2(30) NOT NULL,
      Capacity      NUMBER(4) NOT NULL CHECK (Capacity > 0),
      PRIMARY KEY (Course_Code, Section_Id)
@@ -53,7 +53,7 @@ CREATE TABLE Section (
 
 CREATE TABLE Enrollment (
      Student_Id    NUMBER(9) REFERENCES Student(Student_Id),
-     Course_Code VARCHAR2(6),
+     Course_Code VARCHAR2(8),
      Section_Id    VARCHAR2(6),
      Status        VARCHAR2(10) DEFAULT 'ENROLLED' NOT NULL
                CHECK (Status IN ('ENROLLED', 'WAITLISTED', 'DROPPED',

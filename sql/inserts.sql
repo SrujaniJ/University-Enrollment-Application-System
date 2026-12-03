@@ -8,7 +8,7 @@ INSERT INTO Program VALUES ('CSC', 'Computer Science', 'CPS');
 
 INSERT INTO Program VALUES ('CYS', 'CyberSecurity', 'CPS');
 
-INSERT INTO Program VALUES ('MTH', 'Mathemathics', 'MTH');
+INSERT INTO Program VALUES ('MTH', 'Mathematics', 'MTH');
 
 INSERT INTO Program VALUES ('BM', 'Business Management', 'BUS');
 

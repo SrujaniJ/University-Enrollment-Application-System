@@ -11,10 +11,6 @@ app = Flask(__name__)
 SQL_DIR = Path(__file__).resolve().parent / 'sql'
 DSN = 'orsrv1.cs.torontomu.ca:1521/orcldb'
 
-TABLES = ('DEPARTMENT', 'PROGRAM', 'STUDENT', 'COURSE',
-          'COURSE_PREREQUISITE', 'INSTRUCTOR', 'SECTION',
-          'ENROLLMENT', 'HOLD')
-
 ACTIONS = {
     'create': ('Create Tables', 'schema.sql'),
     'populate': ('Populate Tables', 'inserts.sql'),
@@ -145,6 +141,16 @@ def run_script(path):
                 })
 
     return results
+
+
+# Parts 2 and 3: view/search tables and add/edit/delete rows.
+# They use the same Oracle connection (get_conn) as the main menu.
+# The list of the 9 tables lives in part2.py (TABLES).
+from part2 import init_part2, table_or_404
+from part3 import init_part3
+
+init_part2(app, get_conn)
+init_part3(app, get_conn, table_or_404)
 
 
 @app.route('/')

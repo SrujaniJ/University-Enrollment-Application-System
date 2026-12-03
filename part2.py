@@ -84,8 +84,12 @@ def init_part2(app, get_conn):
         with get_conn() as conn:
             cur = conn.cursor()
             for table in TABLES:
-                cur.execute("SELECT COUNT(*) FROM " + table)
-                counts.append((table, cur.fetchone()[0]))
+                try:
+                    cur.execute("SELECT COUNT(*) FROM " + table)
+                    counts.append((table, cur.fetchone()[0]))
+                except Exception:
+                    # e.g. ORA-00942: tables not created yet, or dropped
+                    counts.append((table, None))
         return render_template("tables.html", counts=counts)
 
     @app.route("/table/<name>")
