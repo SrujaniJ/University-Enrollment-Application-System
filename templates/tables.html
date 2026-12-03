@@ -3,16 +3,27 @@
 {#
   PART 2 page: list of all tables.
   counts = [(table name, number of rows), ...]
+           number of rows is None if the table doesn't exist yet
 #}
 
 <h2>Tables</h2>
+
+{% if counts | selectattr(1, "none") | list %}
+  <p class="error">Some tables don't exist yet. Use <b>Create Tables</b> and
+    <b>Populate Tables</b> on the <a href="/">main menu</a> first.</p>
+{% endif %}
 
 <table border="1" cellpadding="4">
   <tr><th>Table</th><th>Rows</th></tr>
   {% for table, n in counts %}
   <tr>
+    {% if n is none %}
+    <td>{{ table }}</td>
+    <td>not created</td>
+    {% else %}
     <td><a href="/table/{{ table | lower }}">{{ table }}</a></td>
     <td>{{ n }}</td>
+    {% endif %}
   </tr>
   {% endfor %}
 </table>

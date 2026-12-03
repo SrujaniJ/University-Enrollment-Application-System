@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Main Menu{% endblock %}
+
+{% block content %}
+
+<h2>Database Main Menu</h2>
+<p class="muted">Select an option to manage the database or run queries.</p>
+
+<div class="grid">
+
+    {% for action, details in actions.items() %}
+
+    <section class="card">
+        <h3>{{ details[0] }}</h3>
+        <p class="muted">{{ details[1] }}</p>
+
+        <form method="post" action="{{ url_for('run', action=action) }}"
+            {% if action == 'drop' %}
+            onsubmit="return confirm('Delete all nine project tables, their data and the three views?');"
+            {% endif %}>
+
+            {% if action == 'drop' %}
+            <input type="hidden" name="confirm" value="yes">
+            {% endif %}
+
+            <button class="{% if action == 'drop' %}danger{% endif %}" type="submit">
+                {{ details[0] }}
+            </button>
+
+        </form>
+    </section>
+
+    {% endfor %}
+
+    <section class="card">
+        <h3>View and Search</h3>
+        <p class="muted">View and search database records.</p>
+        <a class="button" href="/tables">View Tables</a>
+    </section>
+
+    <section class="card">
+        <h3>Exit</h3>
+        <p class="muted">Leave the application menu.</p>
+        <a class="button" href="{{ url_for('exit_app') }}">Exit</a>
+    </section>
+
+</div>
+
+{% endblock %}

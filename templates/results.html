@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+
+<h2>{{ title }}</h2>
+{% if exited %}
+    <p>You can now close this page.</p>
+    <p>Press Ctrl+C in the terminal to stop the program.</p>
+{% endif %}
+{% for result in results %}
+<div class="card">
+    <h3>{{ result.title }}</h3>
+    {% if result.columns %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    {% for column in result.columns %}
+                        <th>{{ column }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in result.rows %}
+                    <tr>
+                        {% for value in row %}
+                            <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    {% if result.error %}
+        <p class="error">{{ result.message }}</p>
+    {% else %}
+        <p>{{ result.message }}</p>
+    {% endif %}
+</div>
+
+{% endfor %}
+<a class="button" href="{{ url_for('home') }}">Back to Menu</a>
+{% endblock %}

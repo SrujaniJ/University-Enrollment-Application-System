@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}University Enrollment System{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #eef4fc;
+            color: #002d72;
+            font: 16px Arial, sans-serif;
+        }
+
+        header {
+            background: #004c9b;
+            color: white;
+            padding: 20px 6%;
+            border-bottom: 5px solid #ffdc00;
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0 0 15px;
+            color: #ffdc00;
+        }
+
+        nav a {
+            color: #ffdc00;
+            margin-right: 24px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h2 { margin-top: 0; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(245px,1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #b9cde5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #004c9b;
+        }
+
+        button, .button {
+            display: inline-block;
+            border: 0;
+            border-radius: 5px;
+            padding: 11px 16px;
+            background: #ffdc00;
+            color: #002d72;
+            font: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .button:hover {
+            background: #e8c700;
+        }
+
+        .danger {
+            background: #a32e35;
+            color: white;
+        }
+
+        .danger:hover { background: #85252b; }
+
+        .error {
+            color: #a32e35;
+            white-space: pre-wrap;
+        }
+
+        .muted { color: #52647a; }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #dce3ec;
+            text-align: left;
+        }
+
+        th {
+            background: #004c9b;
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #eef4fc;
+        }
+
+        footer {
+            color: #004c9b;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>University Enrollment System</h1>
+    <p>CPS 510 | Team 04</p>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="/tables">View Tables</a>
+        <a href="{{ url_for('exit_app') }}">Exit</a>
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>University Enrollment Application System</footer>
+
+</body>
+</html>
