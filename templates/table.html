@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+{#
+  PART 2 page: every row of one table, with a search box.
+  name    = table name as used in URLs (lower case)
+  table   = table name in upper case
+  columns = column names in order
+  rows    = each row as a list of text values
+  col, q  = the current search (column, text)
+  error   = Oracle's error message, if the query failed
+  row_url() comes from Part 3 and builds each row's Edit/Delete link.
+#}
+
+<h2>{{ table }}</h2>
+
+<form method="get">
+  Search
+  <select name="col">
+    <option value="">any column</option>
+    {% for c in columns %}
+    <option value="{{ c }}" {% if c == col %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  for <input name="q" value="{{ q }}">
+  <button type="submit">Search</button>
+  {% if q %}<a href="/table/{{ name }}">Clear</a>{% endif %}
+</form>
+
+{% if error %}
+  <p style="color: red;"><b>Oracle error:</b> {{ error }}</p>
+{% endif %}
+
+<p>
+  {{ rows | length }} row{% if rows | length != 1 %}s{% endif %}{% if q %} matching "{{ q }}"{% endif %}
+  &middot; <a href="/table/{{ name }}/add">Add a row</a>
+  &middot; <a href="/tables">All tables</a>
+</p>
+
+<table border="1" cellpadding="4">
+  <tr>
+    {% for c in columns %}<th>{{ c }}</th>{% endfor %}
+    <th></th>
+  </tr>
+  {% for row in rows %}
+  <tr>
+    {% for v in row %}<td>{{ v }}</td>{% endfor %}
+    <td>
+      <a href="{{ row_url('edit_row', name, columns, row) }}">Edit</a>
+      <a href="{{ row_url('delete_row', name, columns, row) }}">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

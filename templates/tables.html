@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+{#
+  PART 2 page: list of all tables.
+  counts = [(table name, number of rows), ...]
+#}
+
+<h2>Tables</h2>
+
+<table border="1" cellpadding="4">
+  <tr><th>Table</th><th>Rows</th></tr>
+  {% for table, n in counts %}
+  <tr>
+    <td><a href="/table/{{ table | lower }}">{{ table }}</a></td>
+    <td>{{ n }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
