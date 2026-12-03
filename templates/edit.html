@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+{#
+  PART 3 page, used for add, edit and delete.
+  mode   = "add", "edit" or "delete"
+  cols   = the table's columns (name, type, pk)
+  values = what to show in each box
+  error  = Oracle's error message, if the last try failed
+#}
+
+<h2>{{ mode | capitalize }} a row in {{ name }}</h2>
+
+{% if error %}
+  <p style="color: red;"><b>Oracle error:</b> {{ error }}</p>
+{% endif %}
+
+<form method="post">
+  <table>
+    {% for c in cols %}
+    <tr>
+      <td>{{ c.name }}{% if c.pk %} (key){% endif %}</td>
+      <td>
+        {# Delete: everything read-only. Edit: key columns read-only. #}
+        <input name="{{ c.name }}" value="{{ values[c.name] }}"
+               type="{% if c.type == 'DATE' %}date{% else %}text{% endif %}"
+               {% if mode == "delete" or (mode == "edit" and c.pk) %}readonly{% endif %}>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if mode == "add" %}
+    <p>Leave a box blank to use the column's default value.</p>
+  {% endif %}
+
+  <button type="submit">{{ mode | capitalize }}</button>
+  <a href="/table/{{ name }}">Cancel</a>
+</form>
+{% endblock %}
